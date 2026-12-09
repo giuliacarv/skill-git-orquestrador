@@ -3,10 +3,10 @@
 ## Aprovação válida
 A usuária aprova um commit, não uma ideia. Válida quando:
 1. Existe pedido registrado (`integration.py request-approval`).
-2. A mensagem dela é clara ("aprovo", "pode publicar", "aprovo abc1234") e veio depois do
+2. A mensagem dela é clara ("aprovo", "pode publicar", o número da opção) e veio depois do
    relatório de aprovação.
-3. `integration.py confirm-approval --sha <sha>` retorna `valid: true` (a aprovar não mudou).
-"Aprovo" ambíguo (há dois PRs, ou ela pode estar aprovando outra coisa) → confirme o objeto.
+3. `integration.py confirm-approval --choice <N>` (ou `--sha`) retorna `valid: true` (a aprovar não mudou).
+"Aprovo" sem número, ou ambíguo → rode `integration.py options`, mostre a lista numerada e peça o número; nunca presuma o commit.
 SHA mudou → mostre o que entrou depois e peça nova aprovação.
 
 ## Publicar na main

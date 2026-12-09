@@ -623,3 +623,21 @@ class Guard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestApprovalOptions(FixtureTestCase):
+    def test_options_numeradas_e_confirm_por_numero(self):
+        f = self.f
+        f.git("switch", "-c", "aprovar")
+        f.write("src/a.ts", "a\n"); f.git("add", "-A"); f.git("commit", "-m", "feat: a")
+        f.write("src/b.ts", "b\n"); f.git("add", "-A"); f.git("commit", "-m", "feat: b")
+        f.git("push", "-u", "origin", "aprovar")
+        out = f.script("integration.py", "options")
+        self.assertEqual([o["n"] for o in out["options"]], [1, 2])
+        self.assertTrue(out["options"][0]["is_tip"])
+        f.script("integration.py", "request-approval")
+        ok = f.script("integration.py", "confirm-approval", "--choice", "1")
+        self.assertTrue(ok["valid"])
+        bad = f.script("integration.py", "confirm-approval", "--choice", "9")
+        self.assertFalse(bad["valid"])
+        self.assertEqual(bad["_rc"], 1)

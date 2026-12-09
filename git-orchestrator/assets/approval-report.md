@@ -15,4 +15,7 @@ Ordem: <lista e motivo> · Conflitos: <nenhum | resumo>
 - <risco>
 
 ## ➡️ Decisão
-Para publicar na main, responda: **aprovo <SHA curto>**.
+Escolha o commit (responda só o número):
+1) <SHA curto> · <mensagem> · <data> ← topo (recomendado)
+2) <SHA curto> · <mensagem> · <data>
+0) ainda não aprovar

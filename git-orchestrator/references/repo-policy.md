@@ -28,8 +28,3 @@ Entregue como proposta, sem executar no repositório sem autorização:
 4. Regularizar o legado com `legacy-recovery.md` (snapshots, backups, classificação de branches).
 5. Esvaziar a `aprovar` pendente pelo fluxo normal antes de mudar regras.
 6. Rever a política de merge do PR: merge commit (ver `release.md`).
-
-## Relação com a skill versionamento-github
-Se ela estiver instalada, ambas podem coexistir: esta skill cobre diagnóstico, worktrees,
-registro, handoff e integração; em conflito de instruções, prevalece a regra mais restritiva
-e a que exige aprovação explícita da usuária.

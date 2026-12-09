@@ -18,4 +18,4 @@
 <link ou "não disponível">
 
 **Commit candidato:** `<SHA>`  
-Para publicar, a responsável precisa responder: **aprovo <SHA curto>**.
+Para publicar, a responsável responde com o **número** da opção do commit (lista no relatório de aprovação).

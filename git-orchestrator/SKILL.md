@@ -168,15 +168,15 @@ Roteiro completo em `references/integration.md`. Em resumo: listar candidatas e 
 confirmar com a usuária quais entram (quando houver dúvida) → lock → worktree da `aprovar`
 atualizada → `predict` e `order` → merge uma por vez → gates no resultado → push da
 `aprovar` → PR único `aprovar → main` → `request-approval` → liberar o lock → relatório de
-aprovação com o SHA. **Pare aqui.** "Publique na main" significa iniciar este fluxo, não
+aprovação com a lista numerada de commits (`integration.py options`). **Pare aqui.** "Publique na main" significa iniciar este fluxo, não
 empurrar para a main.
 
 ### Aprovar e publicar
-Quando a usuária aprovar: `integration.py confirm-approval --sha <SHA do relatório>` →
+Quando a usuária responder com o número: `integration.py confirm-approval --choice <N>` →
 `release_check.py pre` precisa dar `READY` → merge do PR com o SHA fixado e
 `merge_method=merge` → `release_check.py post` → sincronize a `aprovar` → verifique o deploy
 → relatório final. Se o commit mudou depois do pedido, a aprovação não vale: mostre o novo
-SHA e peça de novo. Detalhes em `references/release.md`.
+SHA e peça de novo com a lista numerada. Detalhes em `references/release.md`.
 
 ## Níveis de risco
 
@@ -219,6 +219,12 @@ vez. Sem logs longos. Use sempre este formato no fim de uma operação:
 ➡️ Próximo passo: ...
 🙋 Preciso de você: (só quando houver decisão; uma pergunta objetiva com opções)
 ```
+
+**Escolhas sempre numeradas.** Quando a usuária precisar escolher qual commit, branch, tarefa
+ou worktree, mostre as opções numeradas (`1) 6a3909e · mensagem · data`, com `0) ainda não`)
+e peça só o número. Para commits use `integration.py options`; a resposta vira SHA com
+`confirm-approval --choice N`. Nunca peça para ela digitar ou colar SHA, e nunca presuma o
+commit quando ela disser só "aprovo".
 
 Exemplo: "Você estava desenvolvendo o SEO do blog direto na main. Preservei as alterações
 e organizei o trabalho na branch `blog/seo-09-12-26`. A main não foi alterada. Lint e build

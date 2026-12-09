@@ -282,8 +282,41 @@ def cmd_request(a, cwd, cfg):
     g.emit({"ok": True, "approval": rec})
 
 
+def options_file(cwd):
+    return g.orchestrator_dir(cwd, create=True) / "options.json"
+
+
+def cmd_options(a, cwd, cfg):
+    """Lista numerada de commits da aprovar à frente da main (o topo é a opção 1).
+    A usuária responde com o número; `confirm-approval --choice N` resolve o SHA."""
+    remote, main, r_main, r_apr, l_apr = refs(cwd, cfg)
+    if not g.rev(r_apr, cwd):
+        g.emit({"ok": False, "reason": "origin/%s não existe" % A}, 1)
+    commits = g.log_range("%s..%s" % (r_main, r_apr), cwd, limit=a.limit)
+    opts = []
+    for i, c in enumerate(commits, 1):
+        item = {"n": i, "sha": c.get("sha") or c.get("hash") or "", "subject": c.get("subject", ""),
+                "date": c.get("date", ""), "author": c.get("author", "")}
+        item["short"] = item["sha"][:7]
+        item["is_tip"] = i == 1
+        opts.append(item)
+    g.write_json_atomic(options_file(cwd), {"approval_branch": r_apr, "options": opts})
+    g.emit({"ok": True, "count": len(opts), "options": opts,
+            "how_to_present": "Mostre a lista numerada (n, short, subject, date). A opção 1 é o topo da %s e é "
+                              "a única publicável como está; escolher outra exige explicar o que fica de fora. "
+                              "Inclua '0 = ainda não aprovar'." % A})
+
+
 def cmd_confirm(a, cwd, cfg):
     remote, main, r_main, r_apr, l_apr = refs(cwd, cfg)
+    if a.choice is not None:
+        saved = g.read_json(options_file(cwd)) or {}
+        match = [o for o in saved.get("options", []) if o["n"] == a.choice]
+        if not match:
+            g.emit({"ok": False, "valid": False, "reason": "opção %s não existe; rode 'options' de novo" % a.choice}, 1)
+        a.sha = match[0]["sha"]
+    if not a.sha:
+        g.emit({"ok": False, "valid": False, "reason": "informe --sha ou --choice"}, 1)
     rec = g.read_json(approval_file(cwd))
     if not rec:
         g.emit({"ok": False, "valid": False, "reason": "não há pedido de aprovação registrado"}, 1)
@@ -308,6 +341,8 @@ def main():
     ap.add_argument("--repo", default=".")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
+    op = sub.add_parser("options")
+    op.add_argument("--limit", type=int, default=9)
     p = sub.add_parser("predict")
     p.add_argument("--branches", nargs="+", required=True)
     p.add_argument("--onto")
@@ -320,14 +355,15 @@ def main():
     r.add_argument("--pr")
     r.add_argument("--branches", nargs="*")
     c = sub.add_parser("confirm-approval")
-    c.add_argument("--sha", required=True)
+    c.add_argument("--sha")
+    c.add_argument("--choice", type=int, help="número da opção mostrada por 'options'")
     a = ap.parse_args()
     cwd = str(Path(a.repo).resolve())
     if not g.repo_root(cwd):
         g.emit({"ok": False, "error": "não é um repositório Git"}, 2)
     cfg = g.load_config(cwd)
     {"status": cmd_status, "predict": cmd_predict, "order": cmd_order, "merge": cmd_merge,
-     "request-approval": cmd_request, "confirm-approval": cmd_confirm}[a.cmd](a, cwd, cfg)
+     "request-approval": cmd_request, "options": cmd_options, "confirm-approval": cmd_confirm}[a.cmd](a, cwd, cfg)
 
 
 if __name__ == "__main__":

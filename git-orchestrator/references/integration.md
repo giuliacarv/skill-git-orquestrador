@@ -88,4 +88,13 @@ push da aprovar rejeitado · migration que precisaria rodar em produção.
 ## Relatório de aprovação (`assets/approval-report.md`)
 Lista das tarefas integradas (branch, o que entrega), ordem usada, conflitos e como foram
 resolvidos, validações com resultado, riscos, link do PR, link do preview, e a frase:
-"Para publicar, responda: **aprovo <SHA curto>**." O SHA é o de `request-approval`.
+Termine com a lista numerada de `integration.py options` (formato abaixo) e peça: "Responda com o **número** do commit que você aprova (0 = ainda não)."
+
+### Escolha numerada
+Sempre que a usuária precisar escolher um commit (ou branch, tarefa, worktree), mostre opções numeradas e peça só o número:
+```
+1) 6a3909e · 🔀 merge(aprovar): integra blog/artigos-lista · 09/12 14:02  ← topo (recomendado)
+2) 3f2b1c0 · 🔀 merge(aprovar): integra landing-page/hero · 09/12 13:40
+0) ainda não aprovar
+```
+A opção 1 é o topo da aprovar e a única publicável como está; escolher outra significa publicar só até ali, e você deve explicar o que ficaria de fora antes de seguir. A resposta vira SHA com `integration.py confirm-approval --choice N` (sem digitar SHA).
