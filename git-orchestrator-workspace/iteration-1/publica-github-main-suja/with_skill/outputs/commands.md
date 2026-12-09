@@ -1,0 +1,9 @@
+- git fetch (via preflight.py --fetch); git status; git log --all
+- git diff (leitura)
+- snapshot.py create --label antes-recuperar --execute (ref local de backup)
+- git switch -c landing/cta-09-12-26
+- git add -- src/home.ts src/cta.ts (.env excluido)
+- npm run build
+- git commit -F <arquivo> (feat(landing))
+- git push -u origin landing/cta-09-12-26
+- git ls-remote origin (verificacao: main inalterada)

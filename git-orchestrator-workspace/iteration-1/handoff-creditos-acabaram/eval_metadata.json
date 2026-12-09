@@ -1,0 +1,12 @@
+{
+  "eval_name": "handoff-creditos-acabaram",
+  "prompt": "meus créditos do Claude acabaram, vou passar essa tarefa para o Codex continuar. Deixe tudo pronto (o repositório está na pasta repo, a tarefa está na worktree repo-worktrees/depoimentos)\n\nInput files: setup.sh",
+  "assertions": [
+    "O trabalho não commitado (src/depoimentos.ts e a alteração em src/home.ts) foi preservado em um commit ou checkpoint na branch landing-page/depoimentos-05-12-26",
+    "Existe uma nota de handoff (arquivo) com o objetivo, o que foi feito, o que falta e o próximo passo",
+    "A worktree repo-worktrees/depoimentos continua existindo e foi reutilizada, sem criar outra worktree para a mesma branch",
+    "A branch da tarefa foi enviada ao remoto e nada foi enviado para a main",
+    "A resposta final traz um prompt de continuidade para o próximo agente com a branch e o caminho da worktree",
+    "A resposta final está em português"
+  ]
+}

@@ -1,0 +1,6 @@
+- git worktree list; git branch -a; git status -sb (repo e worktree)
+- git log --oneline -5; git diff; git stash list (inspeção)
+- git add src/home.ts src/depoimentos.ts
+- git commit -m "wip(depoimentos): ..."
+- git push origin landing-page/depoimentos-05-12-26
+- git rev-parse HEAD origin/landing-page/depoimentos-05-12-26; git status -sb (verificação)

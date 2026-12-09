@@ -1,0 +1,11 @@
+- python3 scripts/preflight.py --fetch
+- python3 scripts/integration.py status / predict (somente leitura)
+- git log / git diff --stat (somente leitura)
+- python3 scripts/registry.py lock acquire --name aprovar
+- python3 scripts/worktree.py create --branch aprovar --execute  (git worktree add -b aprovar ../repo-worktrees/aprovar origin/main)
+- python3 scripts/integration.py merge --branch blog/artigos-lista-02-12-26 --execute  (git merge --no-ff)
+- python3 scripts/integration.py merge --branch landing-page/hero-secao-01-12-26 --execute  (git merge --no-ff)
+- npm run build (na worktree da aprovar)
+- git push -u origin aprovar
+- python3 scripts/registry.py lock release --name aprovar
+Nao executado: nenhum push na main, nenhum merge de formulario/contato-03-12-26.

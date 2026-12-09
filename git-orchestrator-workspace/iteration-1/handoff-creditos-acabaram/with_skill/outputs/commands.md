@@ -1,0 +1,8 @@
+- git worktree list / git status -sb (diagnóstico)
+- preflight.py --fetch (faz git fetch)
+- git diff, git diff --staged, git log --oneline -15, git ls-remote origin
+- snapshot.py create (ref local refs/orchestrator/snapshots/...)
+- registry.py upsert / transition (CLASSIFIED, READY, IN_PROGRESS, HANDOFF_REQUIRED) / note
+- git add src/depoimentos.ts src/home.ts .orchestrator/handoff/landing-page__depoimentos-05-12-26.md
+- git commit -F msg.txt  (💾 checkpoint)
+- git push -u origin landing-page/depoimentos-05-12-26

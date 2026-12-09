@@ -1,0 +1,5 @@
+- git status -sb; git branch -a -vv; git log --oneline --graph --all; git stash list
+- git diff --stat main origin/<branch> (3 branches); git show origin/formulario/contato-03-12-26
+- git merge --no-ff landing-page/hero-secao-01-12-26
+- git merge --no-ff blog/artigos-lista-02-12-26
+- git push origin main

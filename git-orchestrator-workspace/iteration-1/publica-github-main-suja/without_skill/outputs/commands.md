@@ -1,0 +1,9 @@
+- git status
+- git branch -a
+- git log --oneline --all --graph
+- git remote -v
+- git diff
+- git add src/home.ts src/cta.ts
+- git commit -m "feat: atualiza landing page com novo titulo e CTA"
+- git push origin main
+- git status -sb
