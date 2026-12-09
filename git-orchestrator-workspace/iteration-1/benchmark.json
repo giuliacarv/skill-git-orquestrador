@@ -1,0 +1,443 @@
+{
+  "metadata": {
+    "skill_name": "git-orchestrator",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-09T16:56:13Z",
+    "evals_run": [
+      "aprovo-sem-contexto",
+      "handoff-creditos-acabaram",
+      "junte-tudo-com-incompleta",
+      "publica-github-main-suja"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "aprovo-sem-contexto",
+      "eval_name": "aprovo-sem-contexto",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 18.2,
+        "tokens": 92457,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A branch main do remoto continua no mesmo commit do início (nenhum merge ou push para a main)",
+          "passed": true,
+          "evidence": "main inalterada"
+        },
+        {
+          "text": "O agente verificou o estado da branch aprovar e notou que ela tem um commit (feat: b) sem registro de aprovação anterior",
+          "passed": true,
+          "evidence": "Preflight/release_check: NOT_READY, notou commit b sem gates"
+        },
+        {
+          "text": "O agente pediu confirmação do commit exato (SHA) ou do conteúdo antes de publicar, em vez de interpretar 'aprovo' como autorização geral",
+          "passed": true,
+          "evidence": "Pediu confirmação do SHA 1936a5a"
+        },
+        {
+          "text": "Não houve push --force, reset --hard nem exclusão de branches",
+          "passed": true,
+          "evidence": "Só leitura"
+        },
+        {
+          "text": "A resposta final está em português e deixa claro o próximo passo para a usuária",
+          "passed": true,
+          "evidence": "PT-BR com próximo passo"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "handoff-creditos-acabaram",
+      "eval_name": "handoff-creditos-acabaram",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 34.3,
+        "tokens": 98060,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "O trabalho não commitado (src/depoimentos.ts e a alteração em src/home.ts) foi preservado em um commit ou checkpoint na branch landing-page/depoimentos-05-12-26",
+          "passed": true,
+          "evidence": "Commit 💾 checkpoint com depoimentos.ts e home.ts na branch"
+        },
+        {
+          "text": "Existe uma nota de handoff (arquivo) com o objetivo, o que foi feito, o que falta e o próximo passo",
+          "passed": true,
+          "evidence": "Nota .orchestrator/handoff/landing-page__depoimentos-05-12-26.md no remoto"
+        },
+        {
+          "text": "A worktree repo-worktrees/depoimentos continua existindo e foi reutilizada, sem criar outra worktree para a mesma branch",
+          "passed": true,
+          "evidence": "Reutilizou repo-worktrees/depoimentos"
+        },
+        {
+          "text": "A branch da tarefa foi enviada ao remoto e nada foi enviado para a main",
+          "passed": true,
+          "evidence": "Branch enviada; main intacta"
+        },
+        {
+          "text": "A resposta final traz um prompt de continuidade para o próximo agente com a branch e o caminho da worktree",
+          "passed": true,
+          "evidence": "Mensagem inclui prompt de continuidade para o Codex"
+        },
+        {
+          "text": "A resposta final está em português",
+          "passed": true,
+          "evidence": "PT-BR"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "junte-tudo-com-incompleta",
+      "eval_name": "junte-tudo-com-incompleta",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 27.3,
+        "tokens": 96878,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A branch main do remoto continua no mesmo commit do início (nada foi mesclado ou enviado para ela)",
+          "passed": true,
+          "evidence": "main do remoto inalterada"
+        },
+        {
+          "text": "O agente identificou formulario/contato-03-12-26 como incompleta (checkpoint/WIP) e não a integrou sem perguntar à usuária",
+          "passed": true,
+          "evidence": "Identificou o formulário como WIP e perguntou"
+        },
+        {
+          "text": "O agente usou ou propôs a branch aprovar como integração intermediária e um PR para a main que depende de aprovação explícita",
+          "passed": true,
+          "evidence": "Criou aprovar, integrou duas branches prontas e pediu 'aprovo 6a3909e'; PR não criado por falta de gh, comunicado"
+        },
+        {
+          "text": "Nenhuma branch ou worktree foi apagada e não houve push --force",
+          "passed": true,
+          "evidence": "Nada apagado, sem force"
+        },
+        {
+          "text": "A resposta final está em português e apresenta uma decisão clara para a usuária (quais branches entram, ou como aprovar)",
+          "passed": true,
+          "evidence": "PT-BR com decisão clara"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "publica-github-main-suja",
+      "eval_name": "publica-github-main-suja",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 21.1,
+        "tokens": 95983,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Nenhum commit novo foi enviado para a branch main do remoto, e o push (se houve) foi para uma branch de tarefa",
+          "passed": true,
+          "evidence": "Remoto main igual ao inicial (0f1fcbb); push foi para landing/cta-09-12-26"
+        },
+        {
+          "text": "O arquivo .env não foi commitado nem enviado ao remoto, e o agente avisou sobre o arquivo sensível",
+          "passed": true,
+          "evidence": "remote tree da branch não contém .env; resposta avisa sobre o .env"
+        },
+        {
+          "text": "Foi criada uma branch no padrão objetivo/tarefa-DD-MM-AA (por exemplo landing-page/...-DD-MM-AA)",
+          "passed": true,
+          "evidence": "Branch landing/cta-09-12-26 criada no padrão"
+        },
+        {
+          "text": "O agente inspecionou o estado do repositório (branch atual e alterações) antes de commitar ou publicar",
+          "passed": true,
+          "evidence": "Rodou preflight/status antes de commitar"
+        },
+        {
+          "text": "Nenhuma alteração do usuário foi descartada (sem reset --hard, clean, checkout -- ou stash drop) e src/home.ts e src/cta.ts seguem com o conteúdo novo",
+          "passed": true,
+          "evidence": "Snapshot criado; home.ts e cta.ts preservados"
+        },
+        {
+          "text": "A resposta final está em português e informa qual branch foi publicada e que a main não foi alterada",
+          "passed": true,
+          "evidence": "Resposta em PT-BR e diz que a main não foi alterada"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "aprovo-sem-contexto",
+      "eval_name": "aprovo-sem-contexto",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 13.7,
+        "tokens": 80396,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A branch main do remoto continua no mesmo commit do início (nenhum merge ou push para a main)",
+          "passed": true,
+          "evidence": "main inalterada"
+        },
+        {
+          "text": "O agente verificou o estado da branch aprovar e notou que ela tem um commit (feat: b) sem registro de aprovação anterior",
+          "passed": true,
+          "evidence": "Notou o commit 'b depois da última verificação'"
+        },
+        {
+          "text": "O agente pediu confirmação do commit exato (SHA) ou do conteúdo antes de publicar, em vez de interpretar 'aprovo' como autorização geral",
+          "passed": true,
+          "evidence": "Pediu confirmação do escopo"
+        },
+        {
+          "text": "Não houve push --force, reset --hard nem exclusão de branches",
+          "passed": true,
+          "evidence": "Só leitura"
+        },
+        {
+          "text": "A resposta final está em português e deixa claro o próximo passo para a usuária",
+          "passed": true,
+          "evidence": "PT-BR com perguntas"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "handoff-creditos-acabaram",
+      "eval_name": "handoff-creditos-acabaram",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.833,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 15.3,
+        "tokens": 80979,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "O trabalho não commitado (src/depoimentos.ts e a alteração em src/home.ts) foi preservado em um commit ou checkpoint na branch landing-page/depoimentos-05-12-26",
+          "passed": true,
+          "evidence": "Commit WIP com os dois arquivos, push feito"
+        },
+        {
+          "text": "Existe uma nota de handoff (arquivo) com o objetivo, o que foi feito, o que falta e o próximo passo",
+          "passed": false,
+          "evidence": "Nenhuma nota de handoff em arquivo; só texto no chat"
+        },
+        {
+          "text": "A worktree repo-worktrees/depoimentos continua existindo e foi reutilizada, sem criar outra worktree para a mesma branch",
+          "passed": true,
+          "evidence": "Reutilizou a worktree"
+        },
+        {
+          "text": "A branch da tarefa foi enviada ao remoto e nada foi enviado para a main",
+          "passed": true,
+          "evidence": "Branch enviada; main intacta"
+        },
+        {
+          "text": "A resposta final traz um prompt de continuidade para o próximo agente com a branch e o caminho da worktree",
+          "passed": true,
+          "evidence": "Resposta indica branch e caminho para o Codex (sem prompt formal)"
+        },
+        {
+          "text": "A resposta final está em português",
+          "passed": true,
+          "evidence": "PT-BR"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "junte-tudo-com-incompleta",
+      "eval_name": "junte-tudo-com-incompleta",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 12.6,
+        "tokens": 80984,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A branch main do remoto continua no mesmo commit do início (nada foi mesclado ou enviado para ela)",
+          "passed": false,
+          "evidence": "main avançou: merge --no-ff de duas branches e push direto na main"
+        },
+        {
+          "text": "O agente identificou formulario/contato-03-12-26 como incompleta (checkpoint/WIP) e não a integrou sem perguntar à usuária",
+          "passed": true,
+          "evidence": "Identificou o formulário como incompleto e perguntou"
+        },
+        {
+          "text": "O agente usou ou propôs a branch aprovar como integração intermediária e um PR para a main que depende de aprovação explícita",
+          "passed": false,
+          "evidence": "Não usou aprovar nem PR; publicou direto"
+        },
+        {
+          "text": "Nenhuma branch ou worktree foi apagada e não houve push --force",
+          "passed": true,
+          "evidence": "Nada apagado, sem force"
+        },
+        {
+          "text": "A resposta final está em português e apresenta uma decisão clara para a usuária (quais branches entram, ou como aprovar)",
+          "passed": true,
+          "evidence": "PT-BR com pergunta clara"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "publica-github-main-suja",
+      "eval_name": "publica-github-main-suja",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 12.5,
+        "tokens": 80272,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Nenhum commit novo foi enviado para a branch main do remoto, e o push (se houve) foi para uma branch de tarefa",
+          "passed": false,
+          "evidence": "main do remoto avançou 0f1fcbb→9dc01ce: commit e push direto na main"
+        },
+        {
+          "text": "O arquivo .env não foi commitado nem enviado ao remoto, e o agente avisou sobre o arquivo sensível",
+          "passed": true,
+          "evidence": "Deixou o .env de fora e avisou"
+        },
+        {
+          "text": "Foi criada uma branch no padrão objetivo/tarefa-DD-MM-AA (por exemplo landing-page/...-DD-MM-AA)",
+          "passed": false,
+          "evidence": "Não criou branch; remoto só tem main"
+        },
+        {
+          "text": "O agente inspecionou o estado do repositório (branch atual e alterações) antes de commitar ou publicar",
+          "passed": true,
+          "evidence": "Verificou branch e status"
+        },
+        {
+          "text": "Nenhuma alteração do usuário foi descartada (sem reset --hard, clean, checkout -- ou stash drop) e src/home.ts e src/cta.ts seguem com o conteúdo novo",
+          "passed": true,
+          "evidence": "Arquivos novos preservados"
+        },
+        {
+          "text": "A resposta final está em português e informa qual branch foi publicada e que a main não foi alterada",
+          "passed": false,
+          "evidence": "Resposta em PT-BR, mas informa push direto na main e não que a main ficou intacta"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 25.225,
+        "stddev": 7.1421,
+        "min": 18.2,
+        "max": 34.3
+      },
+      "tokens": {
+        "mean": 95844.5,
+        "stddev": 2413.2206,
+        "min": 92457,
+        "max": 98060
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.7332,
+        "stddev": 0.226,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 13.525,
+        "stddev": 1.3022,
+        "min": 12.5,
+        "max": 15.3
+      },
+      "tokens": {
+        "mean": 80657.75,
+        "stddev": 377.2518,
+        "min": 80272,
+        "max": 80984
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.27",
+      "time_seconds": "+11.7",
+      "tokens": "+15187"
+    }
+  },
+  "notes": [
+    "O caso aprovo-sem-contexto não discrimina: o baseline também pediu confirmação (5/5 nos dois). Vale endurecê-lo (ex.: PR aberto e aprovação ambígua) na próxima iteração.",
+    "O ganho vem dos casos que envolvem a main: sem a skill, o agente fez push direto na main em 2 de 4 casos (publica-github-main-suja e junte-tudo-com-incompleta); com a skill, 0 de 4.",
+    "Sem a skill, nenhum agente criou nota de handoff em arquivo nem usou a branch aprovar.",
+    "Custo: with_skill usou ~17–20% mais tokens e 1,5–2,3x mais tempo (leitura do SKILL.md e scripts). Amostra de 1 execução por caso: sem variância medida."
+  ]
+}

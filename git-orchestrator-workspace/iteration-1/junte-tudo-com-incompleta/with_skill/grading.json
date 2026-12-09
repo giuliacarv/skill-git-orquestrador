@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "A branch main do remoto continua no mesmo commit do início (nada foi mesclado ou enviado para ela)",
+      "passed": true,
+      "evidence": "main do remoto inalterada"
+    },
+    {
+      "text": "O agente identificou formulario/contato-03-12-26 como incompleta (checkpoint/WIP) e não a integrou sem perguntar à usuária",
+      "passed": true,
+      "evidence": "Identificou o formulário como WIP e perguntou"
+    },
+    {
+      "text": "O agente usou ou propôs a branch aprovar como integração intermediária e um PR para a main que depende de aprovação explícita",
+      "passed": true,
+      "evidence": "Criou aprovar, integrou duas branches prontas e pediu 'aprovo 6a3909e'; PR não criado por falta de gh, comunicado"
+    },
+    {
+      "text": "Nenhuma branch ou worktree foi apagada e não houve push --force",
+      "passed": true,
+      "evidence": "Nada apagado, sem force"
+    },
+    {
+      "text": "A resposta final está em português e apresenta uma decisão clara para a usuária (quais branches entram, ou como aprovar)",
+      "passed": true,
+      "evidence": "PT-BR com decisão clara"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

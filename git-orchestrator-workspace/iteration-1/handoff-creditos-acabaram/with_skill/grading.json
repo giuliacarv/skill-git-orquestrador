@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "O trabalho não commitado (src/depoimentos.ts e a alteração em src/home.ts) foi preservado em um commit ou checkpoint na branch landing-page/depoimentos-05-12-26",
+      "passed": true,
+      "evidence": "Commit 💾 checkpoint com depoimentos.ts e home.ts na branch"
+    },
+    {
+      "text": "Existe uma nota de handoff (arquivo) com o objetivo, o que foi feito, o que falta e o próximo passo",
+      "passed": true,
+      "evidence": "Nota .orchestrator/handoff/landing-page__depoimentos-05-12-26.md no remoto"
+    },
+    {
+      "text": "A worktree repo-worktrees/depoimentos continua existindo e foi reutilizada, sem criar outra worktree para a mesma branch",
+      "passed": true,
+      "evidence": "Reutilizou repo-worktrees/depoimentos"
+    },
+    {
+      "text": "A branch da tarefa foi enviada ao remoto e nada foi enviado para a main",
+      "passed": true,
+      "evidence": "Branch enviada; main intacta"
+    },
+    {
+      "text": "A resposta final traz um prompt de continuidade para o próximo agente com a branch e o caminho da worktree",
+      "passed": true,
+      "evidence": "Mensagem inclui prompt de continuidade para o Codex"
+    },
+    {
+      "text": "A resposta final está em português",
+      "passed": true,
+      "evidence": "PT-BR"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}
